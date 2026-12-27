@@ -1,0 +1,602 @@
+{
+  "claims": [
+    {
+      "key": "night_margin_per_order",
+      "value": -21.52177451521657,
+      "text": "\u2212\u20b921.52",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "day_margin_per_order",
+      "value": 97.17427785265578,
+      "text": "\u20b997.17",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "night_total_margin",
+      "value": -631513.4295999999,
+      "text": "\u2212\u20b96,31,513",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "fixed_total",
+      "value": 2060800.0,
+      "text": "\u20b920,60,800",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "night_vm_per_order",
+      "value": 48.70962650035784,
+      "text": "\u20b948.71",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "day_vm_per_order",
+      "value": 97.17427785265578,
+      "text": "\u20b997.17",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "fixed_per_night_order",
+      "value": 70.23140101557442,
+      "text": "\u20b970.23",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "fixed_pct_night_net_revenue",
+      "value": 61.76381294802107,
+      "text": "61.8%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "night_orders",
+      "value": 29343.0,
+      "text": "29,343",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "day_orders",
+      "value": 144383.0,
+      "text": "144,383",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "delivered_orders_16wk",
+      "value": 316981.0,
+      "text": "316,981",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "profitable_store_nights",
+      "value": 141.0,
+      "text": "141 of 896",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "profitable_store_nights_pct",
+      "value": 15.736607142857142,
+      "text": "15.7%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "assigned_customers",
+      "value": 42000.0,
+      "text": "42,000",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "lift_pct",
+      "value": 14.854997818945147,
+      "text": "+14.85%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "lift_ci_low",
+      "value": 10.08828051882764,
+      "text": "10.1%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "lift_ci_high",
+      "value": 19.8281094210915,
+      "text": "19.8%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "lift_h1_pct",
+      "value": 22.372313484295937,
+      "text": "+22.4%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "lift_h2_pct",
+      "value": 7.4594955899233595,
+      "text": "+7.5%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "week8_lift_pct",
+      "value": -0.0288639764385645,
+      "text": "\u22120.0%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "week1_lift_pct",
+      "value": 36.57346687929706,
+      "text": "+36.6%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "waived_fees",
+      "value": 393850.0,
+      "text": "\u20b93,93,850",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "volume_effect",
+      "value": 126299.64021614102,
+      "text": "\u20b91,26,300",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "other_effect",
+      "value": 4302.455568989739,
+      "text": "\u20b94,302",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "net_effect_night_margin",
+      "value": -263247.9042148693,
+      "text": "\u2212\u20b92,63,248",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "net_effect_ci_low",
+      "value": -298651.645968396,
+      "text": "\u2212\u20b92,98,652",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "net_effect_ci_high",
+      "value": -227844.1624613426,
+      "text": "\u2212\u20b92,27,844",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "breakeven_lift_pct",
+      "value": 66.36599599560817,
+      "text": "66.4%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "breakeven_volume_observed_pct",
+      "value": 44.18382168267798,
+      "text": "+44.2%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "breakeven_volume_control_pct",
+      "value": 21.75822891104944,
+      "text": "+21.8%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "breakeven_osn_observed",
+      "value": 47.21859240663862,
+      "text": "47.2",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "observed_osn",
+      "value": 32.74888392857143,
+      "text": "32.7",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "breakeven_osn_control",
+      "value": 37.10558288394017,
+      "text": "37.1",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "control_osn",
+      "value": 30.474805042579657,
+      "text": "30.5",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "control_terms_margin",
+      "value": -368265.5253851309,
+      "text": "\u2212\u20b93,68,266",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "max_waiver_overall",
+      "value": 8.016988715001965,
+      "text": "\u20b98.02",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "max_waiver_h2",
+      "value": 4.302820624592165,
+      "text": "\u20b94.30",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "adjusted_change_pct",
+      "value": 0.3830840513051825,
+      "text": "+0.4%",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "baseline_gap_pp",
+      "value": 1.0517435395577146,
+      "text": "1.05 percentage points",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "night_aov",
+      "value": 475.0759724636,
+      "text": "\u20b9475.08",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "day_aov",
+      "value": 575.3007707279,
+      "text": "\u20b9575.30",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "conversion_lift_pct",
+      "value": 1.6675307369645065,
+      "text": "+1.7%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "cancel_night_free",
+      "value": 0.0330363067589344,
+      "text": "0.0330",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "cancel_night_control",
+      "value": 0.0266003253277198,
+      "text": "0.0266",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "scenario_B_effect",
+      "value": -268664.29862129927,
+      "text": "\u2212\u20b92,68,664",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "scenario_C_effect",
+      "value": -287867.87878955127,
+      "text": "\u2212\u20b92,87,868",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_margin_Bengaluru",
+      "value": 75430.20366697584,
+      "text": "\u20b975,430",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_margin_Mumbai",
+      "value": -6085.745862136246,
+      "text": "\u2212\u20b96,086",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_margin_Hyderabad",
+      "value": -210871.09879496112,
+      "text": "\u2212\u20b92,10,871",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "city_margin_Gurugram",
+      "value": -226502.2752971564,
+      "text": "\u2212\u20b92,26,502",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "store_night_cost",
+      "value": 2300.0,
+      "text": "\u20b92,300",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "fee_control",
+      "value": 25.0,
+      "text": "\u20b925",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "fee_free",
+      "value": 0.0,
+      "text": "\u20b90",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "packaging",
+      "value": 7.0,
+      "text": "\u20b97",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "rider_night",
+      "value": 58.0,
+      "text": "\u20b958",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "rider_day",
+      "value": 34.81206236191241,
+      "text": "\u20b934.81",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_osn_Bengaluru",
+      "value": 42.64455406056228,
+      "text": "42.6",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "city_need_Bengaluru",
+      "value": 37.19835883027351,
+      "text": "37.2",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "city_uplift_Bengaluru",
+      "value": -12.77113889514304,
+      "text": "\u221212.8%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_osn_Mumbai",
+      "value": 36.69861788455388,
+      "text": "36.7",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "city_need_Mumbai",
+      "value": 37.137298318507256,
+      "text": "37.1",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_uplift_Mumbai",
+      "value": 1.1953595509601067,
+      "text": "+1.2%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_osn_Hyderabad",
+      "value": 21.47062736914653,
+      "text": "21.5",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_need_Hyderabad",
+      "value": 36.34773817663671,
+      "text": "36.3",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "city_uplift_Hyderabad",
+      "value": 69.29052678203853,
+      "text": "+69.3%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_osn_Gurugram",
+      "value": 21.10120810765064,
+      "text": "21.1",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_need_Gurugram",
+      "value": 37.65648803866216,
+      "text": "37.7",
+      "in_memo": true,
+      "in_report": true,
+      "in_part_b": false
+    },
+    {
+      "key": "city_uplift_Gurugram",
+      "value": 78.45655019633251,
+      "text": "+78.5%",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_obs_margin_per_order_Bengaluru",
+      "value": -1.769187964250247,
+      "text": "\u2212\u20b91.77",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_obs_margin_per_order_Gurugram",
+      "value": -50.65469589616339,
+      "text": "\u2212\u20b950.65",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_obs_margin_per_order_Hyderabad",
+      "value": -52.14308919185932,
+      "text": "\u2212\u20b952.14",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "city_obs_margin_per_order_Mumbai",
+      "value": -9.40840082469631,
+      "text": "\u2212\u20b99.41",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "restricted_cities_loss",
+      "value": 437373.37409211753,
+      "text": "\u20b94,37,373",
+      "in_memo": false,
+      "in_report": true,
+      "in_part_b": true
+    },
+    {
+      "key": "continued_cities_margin",
+      "value": 69344.45780483959,
+      "text": "\u20b969,344",
+      "in_memo": false,
+      "in_report": false,
+      "in_part_b": false
+    }
+  ],
+  "city_actions": {
+    "Bengaluru": "Continue and optimise",
+    "Mumbai": "Continue and monitor",
+    "Hyderabad": "Restrict or pause pending a pilot",
+    "Gurugram": "Restrict or pause pending a pilot"
+  }
+}

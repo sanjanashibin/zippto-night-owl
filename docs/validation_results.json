@@ -1,0 +1,380 @@
+[
+  {
+    "area": "raw",
+    "check": "every raw file is byte-identical to the file inside the original ZIP",
+    "status": "PASS",
+    "detail": "9/9 files"
+  },
+  {
+    "area": "rows",
+    "check": "SQL raw row count equals csv-module row count",
+    "status": "PASS",
+    "detail": "340,249"
+  },
+  {
+    "area": "rows",
+    "check": "no unknown statuses",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "rows",
+    "check": "duplicates removed = raw - unique order_ids (SQL) = duplicate log rows",
+    "status": "PASS",
+    "detail": "3,702"
+  },
+  {
+    "area": "rows",
+    "check": "test orders excluded (unique) = SQL count = test log rows",
+    "status": "PASS",
+    "detail": "900"
+  },
+  {
+    "area": "rows",
+    "check": "waterfall: raw - duplicates - tests = delivered + cancelled + refunds",
+    "status": "PASS",
+    "detail": "335,647"
+  },
+  {
+    "area": "rows",
+    "check": "delivered / cancelled / refund counts equal the SQL counts",
+    "status": "PASS",
+    "detail": "316,981 / 8,661 / 10,005"
+  },
+  {
+    "area": "rows",
+    "check": "Stage 1 audit numbers reconcile with the pipeline",
+    "status": "PASS",
+    "detail": "12 figures compared; differences: none"
+  },
+  {
+    "area": "keys",
+    "check": "one row per order_id in delivered, in cancelled, and in refund records",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "keys",
+    "check": "delivered and cancelled order ids are disjoint",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "tests",
+    "check": "no flagged test order id appears in any analytical table",
+    "status": "PASS",
+    "detail": "900 test ids checked"
+  },
+  {
+    "area": "tests",
+    "check": "no id starts with 'T' and no customer id contains TEST (all analytical tables)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "refunds",
+    "check": "no refund row (-R id) or negative GMV in delivered orders",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "refunds",
+    "check": "delivered table has status DELIVERED only; cancelled table CANCELLED only",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "refunds",
+    "check": "every refund links to a delivered original order",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "refunds",
+    "check": "no duplicate original orders after aggregation",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "refunds",
+    "check": "refund count, GMV and full/partial split agree with independent SQL",
+    "status": "PASS",
+    "detail": "10,005 refunds; full 66, partial 9939, GMV Rs3,374,553.45"
+  },
+  {
+    "area": "refunds",
+    "check": "full + partial + unclassified + over = unique refunds",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "refunds",
+    "check": "raw refund GMV - duplicate refund GMV = unique refund GMV",
+    "status": "PASS",
+    "detail": "raw 10,128 rows"
+  },
+  {
+    "area": "refunds",
+    "check": "refunds preserved on delivered orders (sum matches) and delivered rows not multiplied",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "joins",
+    "check": "delivered: no orphan customer/store/rider ids",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "joins",
+    "check": "cancelled: no orphan customer/store/rider ids",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "joins",
+    "check": "dimension keys are unique (customers, stores, riders, assignment)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "cities",
+    "check": "delivered: all cities canonical and equal to the store's city",
+    "status": "PASS",
+    "detail": "['Bengaluru', 'Gurugram', 'Hyderabad', 'Mumbai']"
+  },
+  {
+    "area": "cities",
+    "check": "cancelled: all cities canonical and equal to the store's city",
+    "status": "PASS",
+    "detail": "['Bengaluru', 'Gurugram', 'Hyderabad', 'Mumbai']"
+  },
+  {
+    "area": "cities",
+    "check": "every raw spelling is covered by the mapping (no fuzzy matching)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "time",
+    "check": "delivered: ts_ist equals the independent SQL conversion for every row",
+    "status": "PASS",
+    "detail": "316,981 rows"
+  },
+  {
+    "area": "time",
+    "check": "cancelled: ts_ist equals the independent SQL conversion for every row",
+    "status": "PASS",
+    "detail": "8,661 rows"
+  },
+  {
+    "area": "time",
+    "check": "refund rows: ts_ist equals the independent SQL conversion for every row",
+    "status": "PASS",
+    "detail": "10,005 rows"
+  },
+  {
+    "area": "time",
+    "check": "delivered: UTC rows moved by exactly +330 min once; IST rows by 0 (no double conversion)",
+    "status": "PASS",
+    "detail": "94,603 UTC-stamped rows"
+  },
+  {
+    "area": "time",
+    "check": "delivered: timestamps are tz-aware Asia/Kolkata and never null",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "time",
+    "check": "delivered: hour/date/week/night/band derived from ts_ist and consistent",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "time",
+    "check": "delivered: launch flag = ts_ist >= 28 Sep 00:00 IST, boundary clean",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "time",
+    "check": "cancelled: UTC rows moved by exactly +330 min once; IST rows by 0 (no double conversion)",
+    "status": "PASS",
+    "detail": "2,583 UTC-stamped rows"
+  },
+  {
+    "area": "time",
+    "check": "cancelled: timestamps are tz-aware Asia/Kolkata and never null",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "time",
+    "check": "cancelled: hour/date/week/night/band derived from ts_ist and consistent",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "time",
+    "check": "cancelled: launch flag = ts_ist >= 28 Sep 00:00 IST, boundary clean",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "night",
+    "check": "no night-window delivered orders before launch",
+    "status": "PASS",
+    "detail": "29,343 night orders"
+  },
+  {
+    "area": "night",
+    "check": "no night orders at night-disabled stores",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "night",
+    "check": "no night orders outside 28 Sep-22 Nov; no delivered/cancelled order dated 23 Nov",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "night",
+    "check": "raw_row_number points at the right line of orders.csv (delivered, cancelled, refunds)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "money",
+    "check": "SQL and pipeline have the same delivered orders",
+    "status": "PASS",
+    "detail": "316,981"
+  },
+  {
+    "area": "money",
+    "check": "constants come from cost_sheet.json (0.22 / Rs7 / Rs2,300)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "money",
+    "check": "net revenue, rider cost, store-night allocation and margin reproduce independently",
+    "status": "PASS",
+    "detail": "max abs diff net 0.0e+00, rider 0.0e+00, alloc 0.0e+00, margin 0.0e+00"
+  },
+  {
+    "area": "money",
+    "check": "contribution margin keeps the primary (no refund adjustment) definition and refund amounts are kept separately",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "store-night",
+    "check": "grid has every night-enabled store x every eligible date, once",
+    "status": "PASS",
+    "detail": "16 stores x 56 nights = 896"
+  },
+  {
+    "area": "store-night",
+    "check": "total fixed cost = store-nights x Rs2,300",
+    "status": "PASS",
+    "detail": "Rs2,060,800"
+  },
+  {
+    "area": "store-night",
+    "check": "allocated cost on orders = total fixed cost (overall)",
+    "status": "PASS",
+    "detail": "allocated Rs2,060,800.00"
+  },
+  {
+    "area": "store-night",
+    "check": "allocated cost = fixed cost in every city",
+    "status": "PASS",
+    "detail": "{'Bengaluru': np.float64(515200.0), 'Gurugram': np.float64(515200.0), 'Hyderabad': np.float64(515200.0), 'Mumbai': np.float64(515200.0)}"
+  },
+  {
+    "area": "store-night",
+    "check": "each store-night with orders gives its orders exactly Rs2,300 in total",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "store-night",
+    "check": "order-level allocation differs by store-night (not one flat average)",
+    "status": "PASS",
+    "detail": "55 distinct values"
+  },
+  {
+    "area": "store-night",
+    "check": "day orders carry no store cost",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "store-night",
+    "check": "synthetic zero-order store-night: cost kept, spread over the same city's night orders, totals reconcile",
+    "status": "PASS",
+    "detail": "emptied SGUR00 on 2026-10-24 (28 orders); share Rs0.4414 per Gurugram night order"
+  },
+  {
+    "area": "experiment",
+    "check": "one row per assigned customer, all assigned customers present",
+    "status": "PASS",
+    "detail": "42,000"
+  },
+  {
+    "area": "experiment",
+    "check": "group sizes equal the raw assignment file",
+    "status": "PASS",
+    "detail": "{'free_delivery': 21098, 'control': 20902}"
+  },
+  {
+    "area": "experiment",
+    "check": "customers with zero orders since launch stay in the table (count equals independent SQL)",
+    "status": "PASS",
+    "detail": "4,420 zero-order, 33,032 zero-night-order customers"
+  },
+  {
+    "area": "experiment",
+    "check": "customer-level order totals equal the delivered table",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "experiment",
+    "check": "no missing values in experiment outcome columns",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "experiment",
+    "check": "assignment date is the launch date for everyone",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "audit",
+    "check": "duplicate log: every removed row has a different, existing retained row with the same order_id and identical business fields",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "area": "audit",
+    "check": "exact + re-stamped = removed duplicates; reasons recorded",
+    "status": "PASS",
+    "detail": "1,133 exact, 2,569 re-stamped"
+  },
+  {
+    "area": "audit",
+    "check": "test log: unique test ids, flagged is_test, none left in analytical tables",
+    "status": "PASS",
+    "detail": "917 raw test rows = 900 unique + 17 duplicate copies"
+  },
+  {
+    "area": "audit",
+    "check": "raw files (incl. the ZIP copy) have the same SHA-256 at the end of validation as at the start",
+    "status": "PASS",
+    "detail": "10 files"
+  }
+]
