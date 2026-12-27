@@ -1,0 +1,5 @@
+lever,amount_needed,unit,basis
+"Raise net revenue per night order (e.g. fees/mix), volume unchanged",21.521774515216574,Rs per night order,PROJECTION (arithmetic; ignores demand response)
+"Cut the fixed store-night cost, volume unchanged",30.644091110248443,"% of the Rs2,300 cost",PROJECTION (arithmetic)
+Grow night orders at today's variable margin per order,44.18382168267798,% more night orders,PROJECTION (assumes marginal orders earn today's average)
+"Cut the rider cost per night order (Rs58 now), volume unchanged",21.521774515216574,Rs per night order,PROJECTION (arithmetic)

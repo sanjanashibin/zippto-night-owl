@@ -1,0 +1,526 @@
+{
+  "description": "Aggregated, validated data for the Zippto Night Owl dashboard. No customer, order or rider level data.",
+  "copied_unchanged_from": {
+    "stage4": "outputs/stage4",
+    "stage3": "outputs/business_questions.*"
+  },
+  "reconciliation": {
+    "since_launch_night_orders": 29343,
+    "since_launch_day_orders": 144383,
+    "night_contribution_margin": -631513.43,
+    "fixed_store_cost_total": 2060800.0,
+    "all_orders_16_weeks": 316981,
+    "refunded_gmv_since_launch": 1882781.03,
+    "night_repeat_customers": 7687,
+    "night_customers": 8968
+  },
+  "files": {
+    "break_even.csv": {
+      "sha256": "3dba28923aff86a4a91fc368fb79dd1b4795c61eda761a46614e65da21a672d8",
+      "bytes": 4554,
+      "rows": 15,
+      "columns": [
+        "scope",
+        "refund_scenario",
+        "night_orders",
+        "eligible_store_nights",
+        "variable_margin_per_order",
+        "fixed_cost",
+        "observed_orders_per_store_night",
+        "break_even_orders_per_store_night",
+        "break_even_night_orders",
+        "extra_orders_per_store_night_needed",
+        "volume_uplift_needed_pct",
+        "observed_total_margin",
+        "basis"
+      ]
+    },
+    "business_questions.csv": {
+      "sha256": "bf4ef5676bf84a19e28845b8e8d732848ffd7631dc245a0581c8d86935f9d5bc",
+      "bytes": 6850,
+      "rows": 12,
+      "columns": [
+        "question_no",
+        "question",
+        "answer",
+        "units",
+        "sql_file",
+        "filters",
+        "numerator_denominator",
+        "explanation",
+        "caveat",
+        "checks_passed",
+        "checks_total"
+      ]
+    },
+    "business_questions.json": {
+      "sha256": "2ea755b19b64c0c364662e8d12960208d92b33e6da01f5af94d3a8ab3b10a844",
+      "bytes": 32150
+    },
+    "city_closure_projection.csv": {
+      "sha256": "8fc58189e387e03d863fbd8ccbaf636786bf71386676b8ecb26a6110123fb387",
+      "bytes": 3018,
+      "rows": 12,
+      "columns": [
+        "city",
+        "share_of_night_orders_that_move_to_day",
+        "margin_change_if_night_closed",
+        "fixed_cost_saved",
+        "night_variable_margin_lost",
+        "day_variable_margin_gained",
+        "basis"
+      ]
+    },
+    "city_economics.csv": {
+      "sha256": "a14759465eb453cd56ab35a1d77558473fe63b26bfad08b305f2adca9b73c222",
+      "bytes": 2104,
+      "rows": 8,
+      "columns": [
+        "city",
+        "period",
+        "orders",
+        "gmv",
+        "discount",
+        "goods_margin",
+        "delivery_fee",
+        "net_revenue",
+        "rider_cost",
+        "packaging_cost",
+        "variable_margin",
+        "refunded_gmv",
+        "fixed_store_cost",
+        "total_contribution_margin",
+        "net_revenue_per_order",
+        "variable_margin_per_order",
+        "fixed_store_cost_per_order",
+        "contribution_margin_per_order",
+        "eligible_store_nights",
+        "orders_per_store_night"
+      ]
+    },
+    "dashboard_cube.csv": {
+      "sha256": "78b506c42a49f0bac591f054e09da25926ba6f4f4df728338d488c40a1acc33e",
+      "bytes": 35851,
+      "rows": 320,
+      "columns": [
+        "city",
+        "week",
+        "hour_band",
+        "experiment_group",
+        "orders",
+        "gmv",
+        "discount",
+        "delivery_fee",
+        "net_revenue",
+        "rider_cost",
+        "packaging_cost",
+        "store_cost_alloc",
+        "on_time_orders",
+        "refunded_gmv",
+        "refunded_orders"
+      ]
+    },
+    "dashboard_repeat.csv": {
+      "sha256": "ed4f41636f15edda2a5727b1986e10447db5f7aa6d3ee6ef41159c5c8d2348da",
+      "bytes": 24875,
+      "rows": 656,
+      "columns": [
+        "week_option",
+        "band_option",
+        "city",
+        "experiment_group",
+        "customers_with_order",
+        "repeat_customers"
+      ]
+    },
+    "experiment.json": {
+      "sha256": "8cc8f4f89c7eaf301741c8cb603000561e576c908fd4ddd7326f1c9b52c85577",
+      "bytes": 7144
+    },
+    "experiment_adjusted.csv": {
+      "sha256": "31b9a9dbe755d4add5aa9e170f27e322d84bb676824f976d7884c302b114d02f",
+      "bytes": 1234,
+      "rows": 5,
+      "columns": [
+        "outcome",
+        "label",
+        "unadjusted_diff",
+        "adjusted_diff",
+        "adjusted_se_hc3",
+        "adj_ci_low",
+        "adj_ci_high",
+        "adjusted_p",
+        "change_vs_unadjusted_pct",
+        "adjusted_lift_pct_of_control_mean"
+      ]
+    },
+    "experiment_baseline_balance.csv": {
+      "sha256": "4e9dc3cb4547f23b87e7af2d40f49549eb5c4abd17c8ed4c51e1cfcdc94f398c",
+      "bytes": 1125,
+      "rows": 6,
+      "columns": [
+        "variable",
+        "free_delivery",
+        "control",
+        "diff",
+        "ci_low",
+        "ci_high",
+        "test",
+        "p",
+        "std_diff",
+        "holm_adjusted_p"
+      ]
+    },
+    "experiment_decomposition.csv": {
+      "sha256": "3b29c8903eee9799619af40f8393b431cb9107354ff24bc6f68600df681f1b56",
+      "bytes": 859,
+      "rows": 3,
+      "columns": [
+        "component",
+        "free_delivery",
+        "control",
+        "diff",
+        "ci_low",
+        "ci_high",
+        "p",
+        "relative_pct",
+        "share_of_total_log_lift_pct",
+        "note"
+      ]
+    },
+    "experiment_design.csv": {
+      "sha256": "e11e1f751b284967749bfa4ecc08e66cd9d6047967fb60f622f0dc63e15319a0",
+      "bytes": 200,
+      "rows": 4,
+      "columns": [
+        "item",
+        "value",
+        "note"
+      ]
+    },
+    "experiment_fade_tests.csv": {
+      "sha256": "18358a1327b1fd165de46523cc152e33ce86f5a4c1aa7ac7bc3a889ac5e69a77",
+      "bytes": 961,
+      "rows": 6,
+      "columns": [
+        "test",
+        "estimate",
+        "ci_low",
+        "ci_high",
+        "p",
+        "note"
+      ]
+    },
+    "experiment_financials.csv": {
+      "sha256": "2e80637be4ecd4ab35c93bd90dd0f6ecd4716db4eb121570304681a72ad4200e",
+      "bytes": 2105,
+      "rows": 29,
+      "columns": [
+        "item",
+        "value",
+        "basis"
+      ]
+    },
+    "experiment_guardrails.csv": {
+      "sha256": "a3d34d68977e5c0716090de3a7a06713a222c80ad48501aa48e042afd13fc37b",
+      "bytes": 792,
+      "rows": 3,
+      "columns": [
+        "metric",
+        "free_delivery",
+        "control",
+        "diff",
+        "ci_low",
+        "ci_high",
+        "note"
+      ]
+    },
+    "experiment_night_order_distribution.csv": {
+      "sha256": "7cb4faae0c12f3f58e47f6688b0c13071506b3c12a51c7751201e20cf83cff69",
+      "bytes": 323,
+      "rows": 6,
+      "columns": [
+        "night_orders_capped_at_5",
+        "free_delivery_pct_of_customers",
+        "control_pct_of_customers"
+      ]
+    },
+    "experiment_outcomes.csv": {
+      "sha256": "c8210d01b8f79606b06260f1b2ab238ad43f9db2ec354a6e1b981f778e79df21",
+      "bytes": 3886,
+      "rows": 12,
+      "columns": [
+        "outcome",
+        "label",
+        "family",
+        "mean_free",
+        "mean_control",
+        "diff",
+        "ci_low",
+        "ci_high",
+        "p_welch",
+        "lift_pct",
+        "lift_ci_low_pct",
+        "lift_ci_high_pct",
+        "boot_ci_low",
+        "boot_ci_high",
+        "boot_lift_ci_low_pct",
+        "boot_lift_ci_high_pct",
+        "p_permutation",
+        "p_holm_secondary",
+        "significant_5pct_after_adjustment"
+      ]
+    },
+    "experiment_scenarios.csv": {
+      "sha256": "8cd9654205d7d1bb5b408402dc4e40e53826d2c329d31402230af51cc2ce19e4",
+      "bytes": 5809,
+      "rows": 15,
+      "columns": [
+        "scope",
+        "scenario",
+        "customers",
+        "night_orders",
+        "orders_per_store_night",
+        "night_variable_margin",
+        "vm_ci_low",
+        "vm_ci_high",
+        "variable_margin_per_order",
+        "fixed_cost",
+        "total_night_margin",
+        "margin_ci_low",
+        "margin_ci_high",
+        "break_even_orders_per_store_night",
+        "volume_uplift_needed_pct",
+        "basis"
+      ]
+    },
+    "experiment_subgroups.csv": {
+      "sha256": "7ba7e047b673c358d6b5c16ac3eaed31ad1bc003843ba60d0eafaa95bb325f40",
+      "bytes": 2026,
+      "rows": 6,
+      "columns": [
+        "dimension",
+        "level",
+        "n_free",
+        "n_control",
+        "free_rate",
+        "control_rate",
+        "diff",
+        "se",
+        "ci_low",
+        "ci_high",
+        "p",
+        "lift_pct",
+        "lift_ci_low_pct",
+        "lift_ci_high_pct",
+        "night_vm_diff_per_customer",
+        "night_vm_ci_low",
+        "night_vm_ci_high",
+        "heterogeneity_p_cochran_q"
+      ]
+    },
+    "experiment_weekly.csv": {
+      "sha256": "5d54bdf72cc51520ab22722d4d1ea57413b145c9bd8527f710cc6cef7465f77f",
+      "bytes": 2442,
+      "rows": 8,
+      "columns": [
+        "experiment_week",
+        "challenge_week",
+        "free_rate",
+        "control_rate",
+        "diff",
+        "ci_low",
+        "ci_high",
+        "p",
+        "lift_pct",
+        "lift_ci_low_pct",
+        "lift_ci_high_pct",
+        "free_night_orders",
+        "control_night_orders",
+        "conversion_free",
+        "conversion_control",
+        "conversion_diff",
+        "conversion_p"
+      ]
+    },
+    "experiment_weekly_financials.csv": {
+      "sha256": "b035544985d645b0d5a798f849ced05655323e76a37eb2a195e55ac75db25da2",
+      "bytes": 1256,
+      "rows": 8,
+      "columns": [
+        "experiment_week",
+        "challenge_week",
+        "free_night_orders",
+        "incremental_night_orders",
+        "fee_waived_rs",
+        "itt_night_variable_margin_effect_rs",
+        "ci_low",
+        "ci_high",
+        "p",
+        "cumulative_effect_rs"
+      ]
+    },
+    "hourly_night_economics.csv": {
+      "sha256": "f8fb52207082fdeaf8e16146c6d7206c7e5d6e92fee42021ae02d077464dc75b",
+      "bytes": 323,
+      "rows": 4,
+      "columns": [
+        "ist_hour",
+        "night_orders",
+        "net_revenue",
+        "rider_cost",
+        "variable_margin",
+        "variable_margin_per_order"
+      ]
+    },
+    "levers_to_break_even.csv": {
+      "sha256": "917fbd38f0a988a6fca3de4e827c54a1e5ebe211839480ab6848ae82cd8ed4b1",
+      "bytes": 585,
+      "rows": 4,
+      "columns": [
+        "lever",
+        "amount_needed",
+        "unit",
+        "basis"
+      ]
+    },
+    "margin_buildup.csv": {
+      "sha256": "a7360c8aa9cde248ab5fab6117740ad6095e3a947bbf3962528b3b16ccf2c2c9",
+      "bytes": 1372,
+      "rows": 3,
+      "columns": [
+        "period",
+        "orders",
+        "gmv",
+        "discount",
+        "goods_margin",
+        "delivery_fee",
+        "net_revenue",
+        "rider_cost",
+        "packaging_cost",
+        "variable_margin",
+        "refunded_gmv",
+        "fixed_store_cost",
+        "total_contribution_margin",
+        "goods_margin_per_order",
+        "delivery_fee_per_order",
+        "net_revenue_per_order",
+        "rider_cost_per_order",
+        "packaging_per_order",
+        "variable_margin_per_order",
+        "fixed_store_cost_per_order",
+        "contribution_margin_per_order",
+        "variable_cost_share_of_total_cost",
+        "fixed_cost_share_of_total_cost",
+        "fixed_cost_pct_of_net_revenue"
+      ]
+    },
+    "night_vs_day_gap.csv": {
+      "sha256": "d283ed49acd4965d75460299d7ba4a3fc263979dc91187032a897fe349d49528",
+      "bytes": 577,
+      "rows": 8,
+      "columns": [
+        "line",
+        "night_per_order",
+        "day_per_order",
+        "night_minus_day"
+      ]
+    },
+    "refund_scenarios.csv": {
+      "sha256": "94f1416d9844c16aff49cfcd4393b589486bd6d07472c7f3cec2716bac89ba73",
+      "bytes": 1843,
+      "rows": 18,
+      "columns": [
+        "scope",
+        "refund_scenario",
+        "orders",
+        "refunded_gmv",
+        "total_contribution_margin",
+        "margin_per_order"
+      ]
+    },
+    "store_economics.csv": {
+      "sha256": "ab20f69c059be4087937018c74ef44437e9cf10c4a89ac4ff3c4c2a08fab183a",
+      "bytes": 2886,
+      "rows": 16,
+      "columns": [
+        "store_id",
+        "city",
+        "store_nights",
+        "night_orders",
+        "variable_margin",
+        "fixed_cost",
+        "profitable_store_nights",
+        "total_contribution_margin",
+        "margin_per_night_order",
+        "orders_per_store_night",
+        "variable_margin_per_order",
+        "break_even_orders_per_store_night",
+        "share_store_nights_profitable_pct",
+        "margin_change_if_store_night_ops_closed_no_substitution"
+      ]
+    },
+    "store_night_bins.csv": {
+      "sha256": "677b7b5d12eca9dca1c6b96c1e77ef588f0420526f3a9b792689823125a3058c",
+      "bytes": 399,
+      "rows": 5,
+      "columns": [
+        "orders_per_store_night_band",
+        "store_nights",
+        "mean_orders",
+        "mean_margin_after_fixed_cost",
+        "share_profitable_pct"
+      ]
+    },
+    "store_night_profitability.csv": {
+      "sha256": "338abc09e5f869689eb0b0780b9712a828e86824605ac57ff2e7932df124d6f2",
+      "bytes": 64973,
+      "rows": 896,
+      "columns": [
+        "store_id",
+        "city",
+        "night_date",
+        "week",
+        "fixed_cost",
+        "night_orders",
+        "variable_margin",
+        "margin_after_fixed_cost",
+        "store_night_profitable"
+      ]
+    },
+    "store_night_profitability_by_city.csv": {
+      "sha256": "e877b554ac453b03f68c5793b703a82980af85febede8e5d944968bfda6b526d",
+      "bytes": 240,
+      "rows": 4,
+      "columns": [
+        "city",
+        "store_nights",
+        "profitable_store_nights",
+        "share_profitable_pct",
+        "min_orders",
+        "median_orders",
+        "max_orders"
+      ]
+    },
+    "unit_economics.json": {
+      "sha256": "962c214bd4f4718e672cfafa78d76865efcbb667391c9eded54ec667c865b4c4",
+      "bytes": 6574
+    },
+    "weekly_night_economics.csv": {
+      "sha256": "00424c0567eba250f39ff26996321585351bc2174262ec8720d530cfee74be63",
+      "bytes": 847,
+      "rows": 8,
+      "columns": [
+        "week",
+        "night_orders",
+        "variable_margin",
+        "fixed_cost",
+        "store_nights",
+        "profitable_store_nights",
+        "total_contribution_margin",
+        "orders_per_store_night",
+        "margin_per_night_order"
+      ]
+    }
+  }
+}

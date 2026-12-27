@@ -1,0 +1,935 @@
+{
+  "definitions": {
+    "night": "IST hour 0-3",
+    "since_launch": "ts_ist >= 2026-09-28 00:00 IST",
+    "margin_primary": "no refund adjustment"
+  },
+  "questions": [
+    {
+      "question_no": 1,
+      "question": "How many delivered orders are there after cleaning (all 16 weeks)?",
+      "answer": "316,981 delivered orders",
+      "units": "orders",
+      "sql_file": "queries/q01_delivered_orders.sql",
+      "filters": "status DELIVERED; all 16 weeks; duplicates, test orders, cancelled orders and refund rows excluded",
+      "numerator_denominator": "count of rows in delivered_orders (no denominator)",
+      "explanation": "Counts the cleaned delivered-orders table. Stage 2 removed duplicate rows and test orders and moved refunds and cancelled orders into their own tables.",
+      "caveat": "Depends on the Stage 2 cleaning rules (dedup by order_id, test orders excluded).",
+      "checks_passed": 2,
+      "checks_total": 2,
+      "results": {
+        "primary": [
+          {
+            "delivered_orders": 316981,
+            "distinct_order_ids": 316981,
+            "first_order_ist": "2026-08-03 06:00:31+05:30",
+            "last_order_ist": "2026-11-22 23:59:33+05:30"
+          }
+        ],
+        "by_week": [
+          {
+            "week": 1,
+            "delivered_orders": 17931
+          },
+          {
+            "week": 2,
+            "delivered_orders": 17841
+          },
+          {
+            "week": 3,
+            "delivered_orders": 17889
+          },
+          {
+            "week": 4,
+            "delivered_orders": 17993
+          },
+          {
+            "week": 5,
+            "delivered_orders": 17958
+          },
+          {
+            "week": 6,
+            "delivered_orders": 17813
+          },
+          {
+            "week": 7,
+            "delivered_orders": 17698
+          },
+          {
+            "week": 8,
+            "delivered_orders": 18132
+          },
+          {
+            "week": 9,
+            "delivered_orders": 21954
+          },
+          {
+            "week": 10,
+            "delivered_orders": 21909
+          },
+          {
+            "week": 11,
+            "delivered_orders": 21968
+          },
+          {
+            "week": 12,
+            "delivered_orders": 21657
+          },
+          {
+            "week": 13,
+            "delivered_orders": 21422
+          },
+          {
+            "week": 14,
+            "delivered_orders": 21794
+          },
+          {
+            "week": 15,
+            "delivered_orders": 21548
+          },
+          {
+            "week": 16,
+            "delivered_orders": 21474
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 2,
+      "question": "What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.",
+      "answer": "1. Bengaluru \u20b932,123,771.74; 2. Mumbai \u20b929,164,027.49; 3. Gurugram \u20b917,017,372.66; 4. Hyderabad \u20b916,815,852.52",
+      "units": "\u20b9 (rupees), ranked high to low",
+      "sql_file": "queries/q02_net_gmv_by_city.sql",
+      "filters": "delivered orders since launch (ts_ist >= 2026-09-28 00:00 IST); refunds linked to their original order",
+      "numerator_denominator": "net GMV = delivered GMV - refunded GMV, per city",
+      "explanation": "Adds up delivered GMV per city and subtracts the refund amounts linked to those same orders. A refund is counted when its ORIGINAL order is since launch.",
+      "caveat": "Gross GMV is before discounts. Cancelled orders are not in GMV.",
+      "checks_passed": 3,
+      "checks_total": 3,
+      "results": {
+        "primary": [
+          {
+            "net_gmv_rank": 1,
+            "city": "Bengaluru",
+            "delivered_orders": 58749,
+            "gmv": 32768928.700000163,
+            "refunded_orders": 1918,
+            "refunded_gmv": 645156.9600000007,
+            "net_gmv": 32123771.740000162
+          },
+          {
+            "net_gmv_rank": 2,
+            "city": "Mumbai",
+            "delivered_orders": 53326,
+            "gmv": 29750189.99999998,
+            "refunded_orders": 1780,
+            "refunded_gmv": 586162.5100000005,
+            "net_gmv": 29164027.48999998
+          },
+          {
+            "net_gmv_rank": 3,
+            "city": "Gurugram",
+            "delivered_orders": 31009,
+            "gmv": 17351666.919999927,
+            "refunded_orders": 1003,
+            "refunded_gmv": 334294.2599999998,
+            "net_gmv": 17017372.65999993
+          },
+          {
+            "net_gmv_rank": 4,
+            "city": "Hyderabad",
+            "delivered_orders": 30642,
+            "gmv": 17133019.820000198,
+            "refunded_orders": 976,
+            "refunded_gmv": 317167.3000000002,
+            "net_gmv": 16815852.520000197
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 3,
+      "question": "What share of orders since launch are night orders (%)?",
+      "answer": "16.89% (29,343 of 173,726 orders)",
+      "units": "% of delivered orders since launch",
+      "sql_file": "queries/q03_night_order_share.sql",
+      "filters": "delivered orders since launch; night = IST hour 0-3",
+      "numerator_denominator": "numerator: night orders; denominator: all delivered orders since launch",
+      "explanation": "Share of orders placed between 00:00 and 03:59 IST.",
+      "caveat": "Share of orders, not of GMV or margin.",
+      "checks_passed": 3,
+      "checks_total": 3,
+      "results": {
+        "primary": [
+          {
+            "night_orders": 29343,
+            "day_orders": 144383,
+            "all_orders_since_launch": 173726,
+            "night_share_pct": 16.8903906151
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 4,
+      "question": "What is the average order value (GMV) of night orders and of day orders since launch?",
+      "answer": "Night \u20b9475.08; Day \u20b9575.30",
+      "units": "\u20b9 per order (GMV, before discount and refunds)",
+      "sql_file": "queries/q04_aov.sql",
+      "filters": "delivered orders since launch",
+      "numerator_denominator": "total GMV / number of delivered orders, per period",
+      "explanation": "Average order value for night and day, using GMV as the question requires.",
+      "caveat": "GMV is gross: it does not subtract discounts or refunds.",
+      "checks_passed": 3,
+      "checks_total": 3,
+      "results": {
+        "primary": [
+          {
+            "period": "Night",
+            "orders": 29343,
+            "total_gmv": 13940154.259999968,
+            "average_order_value": 475.0759724636
+          },
+          {
+            "period": "Day",
+            "orders": 144383,
+            "total_gmv": 83063651.18000029,
+            "average_order_value": 575.3007707279
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 5,
+      "question": "What is the on-time % (delivered within the promised minutes) for night and for day orders since launch?",
+      "answer": "Night 80.31%; Day 66.58%",
+      "units": "% of orders delivered within the promised minutes",
+      "sql_file": "queries/q05_on_time.sql",
+      "filters": "delivered orders since launch with a delivered_minutes value",
+      "numerator_denominator": "numerator: delivered_minutes <= promised_minutes; denominator: orders with a delivered_minutes value (none are missing)",
+      "explanation": "On time means delivery took no longer than the promised minutes.",
+      "caveat": "Night orders promise 15 minutes and day orders 10, so the two rates are measured against different promises. Reading 'within' as strictly less than gives different numbers (sensitivity in the SQL result).",
+      "checks_passed": 2,
+      "checks_total": 2,
+      "results": {
+        "primary": [
+          {
+            "period": "Night",
+            "orders_since_launch": 29343,
+            "orders_with_delivery_time": 29343,
+            "orders_missing_delivery_time": 0,
+            "on_time_orders": 23566,
+            "on_time_pct": 80.3121698531
+          },
+          {
+            "period": "Day",
+            "orders_since_launch": 144383,
+            "orders_with_delivery_time": 144383,
+            "orders_missing_delivery_time": 0,
+            "on_time_orders": 96136,
+            "on_time_pct": 66.5840161238
+          }
+        ],
+        "promised_minutes_mix": [
+          {
+            "period": "Day",
+            "promised_minutes": 10,
+            "orders": 144383
+          },
+          {
+            "period": "Night",
+            "promised_minutes": 15,
+            "orders": 29343
+          }
+        ],
+        "sensitivity_strictly_faster": [
+          {
+            "period": "Night",
+            "on_time_pct_strict": 71.6593395358,
+            "exactly_at_promise_pct": 8.6528303173
+          },
+          {
+            "period": "Day",
+            "on_time_pct_strict": 55.6249696986,
+            "exactly_at_promise_pct": 10.9590464251
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 6,
+      "question": "What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?",
+      "answer": "Night \u20b9-21.52 per order; Day \u20b997.17 per order",
+      "units": "\u20b9 per delivered order",
+      "sql_file": "queries/q06_contribution_margin.sql",
+      "filters": "delivered orders since launch; store-night costs from the full 896-store-night grid (empty nights included); NO refund adjustment in the primary figure",
+      "numerator_denominator": "total contribution margin / delivered orders, per period",
+      "explanation": "Net revenue minus rider cost, packaging and (night only) the fixed night-store cost, which is charged to night orders only.",
+      "caveat": "Primary excludes refunds as approved; refund scenarios B and C are sensitivities, not alternative definitions.",
+      "checks_passed": 8,
+      "checks_total": 8,
+      "results": {
+        "primary": [
+          {
+            "period": "Night",
+            "orders": 29343,
+            "net_revenue": 3336581.5704000285,
+            "rider_cost": 1701894.0,
+            "packaging_cost": 205401.0,
+            "store_night_cost": 2060800.0,
+            "total_contribution_margin": -631513.4295999715,
+            "margin_per_order": -21.5217745152,
+            "net_revenue_per_order": 113.7096265004,
+            "rider_cost_per_order": 58.0,
+            "packaging_per_order": 7.0,
+            "store_night_cost_per_order": 70.2314010156
+          },
+          {
+            "period": "Day",
+            "orders": 144383,
+            "net_revenue": 20067264.759199727,
+            "rider_cost": 5026270.0,
+            "packaging_cost": 1010681.0,
+            "store_night_cost": 0.0,
+            "total_contribution_margin": 14030313.759199727,
+            "margin_per_order": 97.1742778527,
+            "net_revenue_per_order": 138.9863402146,
+            "rider_cost_per_order": 34.8120623619,
+            "packaging_per_order": 7.0,
+            "store_night_cost_per_order": 0.0
+          }
+        ],
+        "overall": [
+          {
+            "orders": 173726.0,
+            "total_contribution_margin": 13398800.329599757,
+            "margin_per_order": 77.126050963
+          }
+        ],
+        "fixed_cost_reconciliation": [
+          {
+            "grid_total_fixed_cost": 2060800.0,
+            "allocated_to_orders": 2060799.9999999523,
+            "cost_of_empty_store_nights": 0.0,
+            "eligible_store_nights": 896,
+            "zero_order_store_nights": 0
+          }
+        ],
+        "sensitivity_refund": [
+          {
+            "period": "Night",
+            "orders": 29343,
+            "refunded_orders": 1357,
+            "refunded_gmv": 378998.2800000001,
+            "scenario_A_primary_margin_per_order": -21.5217745152,
+            "scenario_B_margin_per_order": -24.3633251951,
+            "scenario_C_margin_per_order": -34.4379139693
+          },
+          {
+            "period": "Day",
+            "orders": 144383,
+            "refunded_orders": 4320,
+            "refunded_gmv": 1503782.7499999986,
+            "scenario_A_primary_margin_per_order": 97.1742778527,
+            "scenario_B_margin_per_order": 94.8829263431,
+            "scenario_C_margin_per_order": 86.7590437184
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 7,
+      "question": "Which city has the most negative contribution margin per night order?",
+      "answer": "Hyderabad (\u20b9-52.14 per night order). Ranking, most negative first: Hyderabad \u20b9-52.14; Gurugram \u20b9-50.65; Mumbai \u20b9-9.41; Bengaluru \u20b9-1.77",
+      "units": "\u20b9 per night order, ranked most negative first",
+      "sql_file": "queries/q07_city_night_margin.sql",
+      "filters": "night delivered orders since launch, by city; city store cost = its 4 stores x 56 nights x \u20b92,300",
+      "numerator_denominator": "city night contribution margin / city night orders",
+      "explanation": "The same margin as Q6, but only for night orders and split by city. All four cities are ranked; nothing was assumed in advance.",
+      "caveat": "City ranking is shown under all three refund scenarios in the SQL result.",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "results": {
+        "primary": [
+          {
+            "rank_most_negative_first": 1,
+            "city": "Hyderabad",
+            "night_orders": 5061,
+            "net_revenue": 580268.8256000018,
+            "rider_cost": 293538.0,
+            "packaging_cost": 35427.0,
+            "store_night_cost": 515200.0,
+            "eligible_store_nights": 224,
+            "zero_order_store_nights": 0,
+            "total_margin": -263896.1743999982,
+            "margin_per_night_order": -52.1430891919,
+            "store_night_cost_per_night_order": 101.7980636238
+          },
+          {
+            "rank_most_negative_first": 2,
+            "city": "Gurugram",
+            "night_orders": 5239,
+            "net_revenue": 590355.0481999991,
+            "rider_cost": 303862.0,
+            "packaging_cost": 36673.0,
+            "store_night_cost": 515200.0,
+            "eligible_store_nights": 224,
+            "zero_order_store_nights": 0,
+            "total_margin": -265379.9518000009,
+            "margin_per_night_order": -50.6546958962,
+            "store_night_cost_per_night_order": 98.3393777438
+          },
+          {
+            "rank_most_negative_first": 3,
+            "city": "Mumbai",
+            "night_orders": 8973,
+            "net_revenue": 1014023.4194000029,
+            "rider_cost": 520434.0,
+            "packaging_cost": 62811.0,
+            "store_night_cost": 515200.0,
+            "eligible_store_nights": 224,
+            "zero_order_store_nights": 0,
+            "total_margin": -84421.5805999971,
+            "margin_per_night_order": -9.4084008247,
+            "store_night_cost_per_night_order": 57.416694528
+          },
+          {
+            "rank_most_negative_first": 4,
+            "city": "Bengaluru",
+            "night_orders": 10070,
+            "net_revenue": 1151934.2771999997,
+            "rider_cost": 584060.0,
+            "packaging_cost": 70490.0,
+            "store_night_cost": 515200.0,
+            "eligible_store_nights": 224,
+            "zero_order_store_nights": 0,
+            "total_margin": -17815.7228000003,
+            "margin_per_night_order": -1.7691879643,
+            "store_night_cost_per_night_order": 51.1618669315
+          }
+        ],
+        "sensitivity_refund": [
+          {
+            "city": "Hyderabad",
+            "night_orders": 5061,
+            "refunded_gmv": 58201.1,
+            "A_primary": -52.1430891919,
+            "B_minus_22pct_refunds": -54.673071804,
+            "C_minus_100pct_refunds": -63.6430101561,
+            "rank_A": 1,
+            "rank_B": 1,
+            "rank_C": 1
+          },
+          {
+            "city": "Gurugram",
+            "night_orders": 5239,
+            "refunded_gmv": 67463.41,
+            "A_primary": -50.6546958962,
+            "B_minus_22pct_refunds": -53.4876697843,
+            "C_minus_100pct_refunds": -63.5318499332,
+            "rank_A": 2,
+            "rank_B": 2,
+            "rank_C": 2
+          },
+          {
+            "city": "Mumbai",
+            "night_orders": 8973,
+            "refunded_gmv": 119528.6100000001,
+            "A_primary": -9.4084008247,
+            "B_minus_22pct_refunds": -12.3390030982,
+            "C_minus_100pct_refunds": -22.7293202496,
+            "rank_A": 3,
+            "rank_B": 3,
+            "rank_C": 3
+          },
+          {
+            "city": "Bengaluru",
+            "night_orders": 10070,
+            "refunded_gmv": 133805.16,
+            "A_primary": -1.7691879643,
+            "B_minus_22pct_refunds": -4.6924387289,
+            "C_minus_100pct_refunds": -15.0566914399,
+            "rank_A": 4,
+            "rank_B": 4,
+            "rank_C": 4
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 8,
+      "question": "What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more?",
+      "answer": "85.72% (7,687 of 8,968 night customers)",
+      "units": "% of night customers",
+      "sql_file": "queries/q08_night_repeat.sql",
+      "filters": "delivered orders since launch",
+      "numerator_denominator": "numerator: customers with >= 2 night orders; denominator: customers with >= 1 night order",
+      "explanation": "Of the customers who ordered at night at least once, what share did it again at night.",
+      "caveat": "Alternative reading (2+ orders of any kind among night customers) is reported as a labelled sensitivity.",
+      "checks_passed": 2,
+      "checks_total": 2,
+      "results": {
+        "primary": [
+          {
+            "night_customers": 8968,
+            "repeat_night_customers": 7687,
+            "night_repeat_rate_pct": 85.7158786798
+          }
+        ],
+        "sensitivity_any_orders": [
+          {
+            "night_customers": 8968,
+            "night_customers_with_2plus_orders_of_any_kind": 8786,
+            "pct_2plus_any_orders": 97.9705619982
+          }
+        ],
+        "distribution": [
+          {
+            "night_orders_capped_at_5": 1,
+            "customers": 1281
+          },
+          {
+            "night_orders_capped_at_5": 2,
+            "customers": 2056
+          },
+          {
+            "night_orders_capped_at_5": 3,
+            "customers": 2060
+          },
+          {
+            "night_orders_capped_at_5": 4,
+            "customers": 1600
+          },
+          {
+            "night_orders_capped_at_5": 5,
+            "customers": 1971
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 9,
+      "question": "What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch?",
+      "answer": "Night 2.72%; Day 1.81%",
+      "units": "% of GMV",
+      "sql_file": "queries/q09_refund_rate.sql",
+      "filters": "delivered orders since launch; refunds classified by the ORIGINAL order's time",
+      "numerator_denominator": "numerator: refunded GMV of since-launch originals; denominator: GMV of delivered orders since launch (same period)",
+      "explanation": "Refunded money as a share of the GMV it came from.",
+      "caveat": "Classifying by the refund row's own timestamp would give different numbers (shown as a labelled non-primary result).",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "results": {
+        "primary": [
+          {
+            "period": "Night",
+            "delivered_orders": 29343,
+            "gmv": 13940154.259999968,
+            "refunded_orders": 1357,
+            "refunded_gmv": 378998.2800000001,
+            "refund_rate_pct": 2.7187524107
+          },
+          {
+            "period": "Day",
+            "delivered_orders": 144383,
+            "gmv": 83063651.18000029,
+            "refunded_orders": 4320,
+            "refunded_gmv": 1503782.7499999986,
+            "refund_rate_pct": 1.8103980846
+          }
+        ],
+        "sensitivity_refund_own_timestamp": [
+          {
+            "period": "Night",
+            "refunded_gmv_by_refund_time": 517112.5200000005,
+            "refund_rate_pct_by_refund_time": 3.7095179175
+          },
+          {
+            "period": "Day",
+            "refunded_gmv_by_refund_time": 1378884.670000001,
+            "refund_rate_pct_by_refund_time": 1.6600337818
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 10,
+      "question": "How many duplicate order rows did you remove?",
+      "answer": "3,702 excess duplicate rows",
+      "units": "rows",
+      "sql_file": "queries/q10_duplicates.sql",
+      "filters": "all raw rows; duplicates = extra rows sharing an order_id",
+      "numerator_denominator": "rows - unique order_ids (excess rows, not groups)",
+      "explanation": "Every duplicated order id appears exactly twice, so excess rows equal duplicate groups.",
+      "caveat": "The primary count includes 123 refund rows and 17 test rows (dedup runs before test exclusion). Without test rows it is lower by 17.",
+      "checks_passed": 2,
+      "checks_total": 2,
+      "results": {
+        "primary": [
+          {
+            "duplicate_rows_removed": 3702,
+            "duplicate_groups": 3702,
+            "exact_copies": 1133,
+            "restamped_copies": 2569,
+            "of_which_refund_rows": 123,
+            "of_which_test_rows": 17,
+            "excluding_test_rows": 3685
+          }
+        ],
+        "raw_cross_check": [
+          {
+            "raw_rows": 340249,
+            "unique_order_ids": 336547,
+            "excess_duplicate_rows": 3702
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 11,
+      "question": "How many raw rows have timestamps stamped in UTC?",
+      "answer": "102,224 raw rows",
+      "units": "raw rows",
+      "sql_file": "queries/q11_utc_rows.sql",
+      "filters": "all raw rows, duplicates included; original timestamp text",
+      "numerator_denominator": "rows whose created_at ends in 'Z'",
+      "explanation": "A trailing Z means the timestamp is written in UTC. All of them come from the legacy POS system.",
+      "caveat": "Counts raw rows, including duplicate, test and refund rows.",
+      "checks_passed": 1,
+      "checks_total": 1,
+      "results": {
+        "primary": [
+          {
+            "raw_rows_with_utc_timestamp": 102224,
+            "raw_rows": 340249,
+            "pct_of_raw_rows": 30.0438796293
+          }
+        ],
+        "breakdown": [
+          {
+            "source_system": "app",
+            "utc_rows": 0,
+            "utc_test_rows": 0,
+            "utc_refund_rows": 0,
+            "rows_without_zone_marker": 238025
+          },
+          {
+            "source_system": "legacy_pos",
+            "utc_rows": 102224,
+            "utc_test_rows": 254,
+            "utc_refund_rows": 2996,
+            "rows_without_zone_marker": 0
+          }
+        ]
+      }
+    },
+    {
+      "question_no": 12,
+      "question": "Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",
+      "answer": "Free delivery 0.7467 vs control 0.6501 night orders per assigned user; lift +14.85%",
+      "units": "night orders per assigned customer; lift in %",
+      "sql_file": "queries/q12_experiment_lift.sql",
+      "filters": "all 42,000 assigned customers; night delivered orders since launch",
+      "numerator_denominator": "numerator: night orders in the group; denominator: ALL assigned customers in the group (zero-order customers included)",
+      "explanation": "The experiment assigned customers, not orders, so every assigned customer counts even if they never ordered (intention-to-treat). Lift = (free rate / control rate - 1) x 100.",
+      "caveat": "A descriptive difference only. No confidence interval, no significance and no causal claim until the Stage 4 analysis.",
+      "checks_passed": 3,
+      "checks_total": 3,
+      "results": {
+        "by_group": [
+          {
+            "experiment_group": "control",
+            "assigned_customers": 20902,
+            "night_orders": 13589.0,
+            "night_orders_per_assigned_user": 0.6501291742,
+            "customers_with_zero_night_orders": 16476,
+            "customers_with_a_night_order": 4426
+          },
+          {
+            "experiment_group": "free_delivery",
+            "assigned_customers": 21098,
+            "night_orders": 15754.0,
+            "night_orders_per_assigned_user": 0.7467058489,
+            "customers_with_zero_night_orders": 16556,
+            "customers_with_a_night_order": 4542
+          }
+        ],
+        "primary": [
+          {
+            "free_delivery_rate": 0.7467058489,
+            "control_rate": 0.6501291742,
+            "lift_pct": 14.8549978189,
+            "assigned_customers_in_table": 42000
+          }
+        ],
+        "contrast_purchasers_only_NOT_USED": [
+          {
+            "experiment_group": "control",
+            "night_orders_per_night_buyer": 3.0702666064
+          },
+          {
+            "experiment_group": "free_delivery",
+            "night_orders_per_night_buyer": 3.4685160722
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Q1 equals the delivered-order count in the Stage 2 summary, the Parquet table and the independent raw-data pandas count",
+      "status": "PASS",
+      "detail": "316,981",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "name": "Q1 weekly breakdown sums to Q1 and covers weeks 1-16",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        1
+      ]
+    },
+    {
+      "name": "Q2 city ranking and net GMV equal the independent raw-data calculation",
+      "status": "PASS",
+      "detail": "['Bengaluru', 'Mumbai', 'Gurugram', 'Hyderabad']",
+      "questions": [
+        2
+      ]
+    },
+    {
+      "name": "Q2 city net GMV adds up to overall net GMV (all since-launch GMV minus all since-launch refunds)",
+      "status": "PASS",
+      "detail": "95,121,024.41",
+      "questions": [
+        2,
+        4,
+        9
+      ]
+    },
+    {
+      "name": "Q2/Q9 refunded GMV reconciles with linked refund records (Stage 2 table, delivered orders, raw pandas)",
+      "status": "PASS",
+      "detail": "\u20b91,882,781.03",
+      "questions": [
+        2,
+        9
+      ]
+    },
+    {
+      "name": "Refunds before + since launch = all unique refunds in the Stage 2 summary",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "name": "Q3 night + day = all delivered orders since launch; equals Stage 2 flags and independent count",
+      "status": "PASS",
+      "detail": "29,343 + 144,383",
+      "questions": [
+        3
+      ]
+    },
+    {
+      "name": "Q3 night share is a valid percentage and equals night/all",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        3
+      ]
+    },
+    {
+      "name": "Q4 AOV x orders = GMV for each period, and equals the independent AOV",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        4
+      ]
+    },
+    {
+      "name": "Q5 percentages lie between 0 and 100, no missing delivery times, denominator documented and independent values match",
+      "status": "PASS",
+      "detail": "denominator = orders with delivered_minutes",
+      "questions": [
+        5
+      ]
+    },
+    {
+      "name": "Q6 fixed night-store cost: grid total = 896 store-nights x \u20b92,300 = allocated to orders + cost of empty store-nights = independent raw-store calculation",
+      "status": "PASS",
+      "detail": "\u20b92,060,800 over 896 store-nights; 0 empty",
+      "questions": [
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Q6 total margin = net revenue - rider - packaging - store cost, per period",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        6
+      ]
+    },
+    {
+      "name": "Q6 total margin equals the sum of the stored order-level contribution_margin (Stage 2) for since-launch orders",
+      "status": "PASS",
+      "detail": "\u20b913,398,800.33",
+      "questions": [
+        6
+      ]
+    },
+    {
+      "name": "Q6 per-order margins and order counts equal the independent raw-data pandas calculation",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        6
+      ]
+    },
+    {
+      "name": "Q6 overall margin = night + day",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        6
+      ]
+    },
+    {
+      "name": "Q7 four cities ranked; per-city night margin per order equals the independent calculation",
+      "status": "PASS",
+      "detail": "most negative: Hyderabad",
+      "questions": [
+        7
+      ]
+    },
+    {
+      "name": "Q7 city night margins add up to the overall night margin; city store costs add up to the grid total; night orders add up",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        7
+      ]
+    },
+    {
+      "name": "Q7 city store cost equals (night-enabled stores in the city from stores.csv) x 56 nights x \u20b92,300; no store-night is lost per city",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        7
+      ]
+    },
+    {
+      "name": "Refund sensitivities B and C (period and city) equal the independent calculation; A equals the primary",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Sensitivity refunded GMV by period adds up to total since-launch refunds",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        6,
+        9
+      ]
+    },
+    {
+      "name": "Q8 numerator <= denominator; primary numerator <= sensitivity numerator; counts equal the independent calculation",
+      "status": "PASS",
+      "detail": "7,687 / 8,968",
+      "questions": [
+        8
+      ]
+    },
+    {
+      "name": "Q8 distribution table adds up to the night customers",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        8
+      ]
+    },
+    {
+      "name": "Q9 refund rates are valid percentages and equal the independent calculation (original-order classification)",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        9
+      ]
+    },
+    {
+      "name": "Q10 equals the duplicate-removal log, the Stage 2 summary, an independent raw-file count and the Stage 1 audit; excess rows = groups",
+      "status": "PASS",
+      "detail": "3,702",
+      "questions": [
+        10
+      ]
+    },
+    {
+      "name": "Q10 disclosure: count without test rows equals the independent count that ignores test rows",
+      "status": "PASS",
+      "detail": "123 refund rows, 17 test rows included",
+      "questions": [
+        10
+      ]
+    },
+    {
+      "name": "Q11 equals the Stage 2 raw-timestamp audit, the Stage 1 audit and the independent raw count; all UTC rows are legacy POS",
+      "status": "PASS",
+      "detail": "102,224",
+      "questions": [
+        11
+      ]
+    },
+    {
+      "name": "Q12 includes all assigned customers; group sizes equal the assignment file; zero-order customers are in the denominator",
+      "status": "PASS",
+      "detail": "42,000 assigned",
+      "questions": [
+        12
+      ]
+    },
+    {
+      "name": "Q12 night orders per assigned user and lift equal the independent calculation; night orders match the delivered table",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        12
+      ]
+    },
+    {
+      "name": "Q12 purchasers-only contrast is not what was reported (different denominator)",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        12
+      ]
+    },
+    {
+      "name": "SQL time filters (hour of ts_ist, launch timestamp) agree with the Stage 2 derived flags",
+      "status": "PASS",
+      "detail": "",
+      "questions": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Raw files and Stage 2 Parquet outputs are unchanged by this stage",
+      "status": "PASS",
+      "detail": "16 files fingerprinted",
+      "questions": []
+    }
+  ]
+}

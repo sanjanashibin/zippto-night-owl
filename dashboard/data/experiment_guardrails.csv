@@ -1,0 +1,4 @@
+metric,free_delivery,control,diff,ci_low,ci_high,note
+"Night AOV (Rs, gross GMV per order)",475.53594071346964,474.54272205460296,0.9932186588666809,-4.282154697277962,6.167119023303426,"ratio of sums, customers resampled (orders are not independent); among customers who ordered, so descriptive"
+Night on-time % (delivered <= promised),80.36054335406881,80.25608948414158,0.1044538699272124,-0.8029977897111931,1.0259055613345824,"ratio of sums, customers resampled (orders are not independent); among customers who ordered, so descriptive"
+Night refund rate % (refunded GMV / GMV),2.704845342236621,2.7349088987844814,-0.030063556547860887,-0.3851059415500201,0.3237986197613635,"ratio of sums, customers resampled (orders are not independent); among customers who ordered, so descriptive"

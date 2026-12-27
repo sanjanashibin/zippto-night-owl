@@ -1,0 +1,30 @@
+item,value,basis
+Free-delivery customers (n),21098,observed
+Control customers (n),20902,observed
+"Night orders, free delivery",15754,observed
+"Night orders, control",13589,observed
+"Night orders per assigned customer, free / control",0.7467 / 0.6501,observed
+Incremental night orders in free group vs control rate (ITT),2037.574681848628,estimate (CI in experiment_outcomes.csv)
+  95% CI low,1412.7224178681622,estimate
+  95% CI high,2662.4269458290937,estimate
+Delivery fee waived per night order (Rs),25.0,"observed: control Rs25, free Rs0, every night order"
+"Delivery fee NOT collected on free-group night orders (Rs, 8 weeks)",393850.0,observed x observed
+"Night variable margin per night order, control (Rs)",61.985281492383535,observed
+"Night variable margin per night order, free (Rs)",37.25838391519614,observed
+"ITT effect on night variable margin, free group, 8 weeks (Rs)",-263247.9042148693,estimate
+  95% CI low (Welch),-298651.645968396,estimate
+  95% CI high (Welch),-227844.1624613426,estimate
+  95% CI low (bootstrap),-298052.53012581845,estimate
+  95% CI high (bootstrap),-228721.06762688147,estimate
+  p-value (Welch) / permutation,5.5e-48 / 5e-05,test
+  per assigned customer (Rs),-12.477386681906783,estimate
+Decomposition: volume effect (extra orders x control margin per order),126299.64021614102,estimate
+Decomposition: fee waiver (-Rs25 x free night orders),-393850.0,observed
+Decomposition: other margin-per-order differences (mix),4302.455568989739,estimate
+Break-even lift: extra orders needed for volume to repay the waiver (%),66.36599599560817,arithmetic
+Observed lift (%),14.854997818945147,estimate
+Largest waiver per order that the observed lift would repay (Rs),8.016988715001965,PROJECTION: assumes the same lift at a smaller waiver
+Night + day variable margin effect per assigned customer (Rs),-7.46502986405352,estimate (cannibalisation check)
+  95% CI,-13.772 to -1.158,estimate
+"Scenario B: ITT effect on night variable margin (Rs, 8 weeks)",-268664.29862129927,estimate
+"Scenario C: ITT effect on night variable margin (Rs, 8 weeks)",-287867.87878955127,estimate
